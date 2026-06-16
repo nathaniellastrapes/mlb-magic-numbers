@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Secrets & credentials — NEVER commit these
+.env
+*.env
+secrets/
+service-account*.json
+*-credentials.json
+gcp-*.json
+
+# dbt
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Airflow
+airflow.db
+airflow.cfg
+airflow-webserver.pid
+standalone_admin_password.txt
+airflow_home/
+
+# Data — don't commit large or raw pulls
+data/raw/
+data/processed/
+*.parquet
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

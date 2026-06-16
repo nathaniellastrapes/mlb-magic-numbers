@@ -1,0 +1,23 @@
+## MLB Magic Number Pipeline — Project Checklist
+
+- [X] 1. Plan project
+  - [X] Define floor scope (one season, division-clinch only) vs ceiling (wild card, league, overall, trajectory over time)
+  - [X] Decide demo data: backfill late-2025 standings vs ride the live 2026 season
+  - [X] Define what "done" looks like
+- [ ] 2. Set up GitHub repo + file structure (commit from day one, push at each checkpoint)
+- [ ] 3. Investigate MLB Stats API endpoints (standings + schedule/results, available fields, rate limits, auth)
+- [ ] 4. Set up BigQuery project (project, dataset, service-account auth — reused by loader, dbt, and Streamlit)
+- [ ] 5. Design the dimensional model on paper (grain, facts, dimensions, surrogate keys — this is the *target* dbt builds, not a separate table-build step)
+- [ ] 6. Extract + load raw data to BigQuery (land API responses as-is in a raw schema — the "EL")
+- [ ] 7. dbt for transform (the "T")
+  - [ ] Init dbt project + connect to BigQuery (profiles.yml, `dbt debug`)
+  - [ ] Declare sources + any seeds (team/division metadata, 162-game constant)
+  - [ ] Build staging models
+  - [ ] Build intermediate models (daily records, standings, rankings)
+  - [ ] Build marts (fct_magic_number + dimensions)
+  - [ ] Add tests (not_null/unique/relationships + custom magic-number sanity checks)
+  - [ ] Add documentation (model + column descriptions)
+- [ ] 8. CI with GitHub Actions (run dbt build + test on pull requests)
+- [ ] 9. Streamlit dashboard (develop → connect to BigQuery marts → deploy to Community Cloud)
+- [ ] 10. Orchestration with Airflow (DAG: ingest → dbt run → dbt test; run locally + document, hosting optional)
+- [ ] 11. README + writeup (design-decisions section — the senior signal)
