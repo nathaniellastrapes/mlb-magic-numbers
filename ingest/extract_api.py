@@ -3,7 +3,9 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-def get_standings(season_yr, league_id):
+def get_standings(season_yr, league_id=None):
+    if league_id is None:
+        league_id = ["103", "104"]
 
     BASE_URL = "https://statsapi.mlb.com/api/v1/"
     endpoint = "standings" 
@@ -34,13 +36,13 @@ def get_standings(season_yr, league_id):
     rows = []
 
     for division_block in data['records']:
-        league_id = division_block['league']['id']
-        division_id = division_block['division']['id']
+        row_league_id = division_block['league']['id']
+        row_division_id = division_block['division']['id']
         
         for team in division_block['teamRecords']:
             row = {
-                "league_id": league_id,
-                "division_id": division_id,
+                "league_id": row_league_id,
+                "division_id": row_division_id,
                 "team_id": team['team']['id'],
                 "team_name": team['team']['name'],
                 "wins": team['wins'],
@@ -55,6 +57,6 @@ def get_standings(season_yr, league_id):
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    results = get_standings("2026", "104")
+    results = get_standings("2026")
     print(len(results))
     print(results[0])
